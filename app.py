@@ -1,6 +1,5 @@
 import gradio as gr
 import os
-import gradio as gr
 import tensorflow as tf
 import numpy as np
 import json
