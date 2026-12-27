@@ -1,12 +1,14 @@
 import gradio as gr
+import os
+import gradio as gr
 import tensorflow as tf
 import numpy as np
 import json
 from PIL import Image
 
-model = tf.keras.models.load_model("model/waste_model_final.keras")
+model = tf.keras.models.load_model("model/model/waste_model_final.keras")
 
-with open("model/class_names.json", "r") as f:
+with open("model/model/class_names.json", "r") as f:
     classes = json.load(f)
 
 def predict_waste(image):
@@ -46,3 +48,6 @@ app = gr.Interface(
 )
 
 app.launch()
+ sever_name='0.0.0.0',
+ server_port=int(os.environ.get('PORT',
+ 10000))                               
